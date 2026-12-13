@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phan Pengmeng</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/portfolio/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        lcd: ['"VT323"', "monospace"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="">
+    <div id="locking" class="fixed inset-0 z-50 bg-black font-lcd text-2xl text-green-400
+            transition-all duration-700 ease-in-out">
+        <div id="lock-text" class="mt-[15%]">
+            <p class="mb-4">Welcome to my Portfolio, Visitor!</p>
+
+            <div  class="flex items-center gap-2">
+                <span>What can I call you?:</span>
+                <input id="visitor_name" type="text" autofocus autocomplete="off"
+                    class="bg-transparent outline-none border-none text-green-400 caret-green-400 w-48">
+            </div>
+        </div>
+    </div>
+    <!-- script -->
+    <script src="/portfolio/js/main.js"></script>
+</body>
+
+</html>

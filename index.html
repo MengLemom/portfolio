@@ -11,7 +11,7 @@
     <title>Phan Pengmeng</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/portfolio/css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
     <script>
         tailwind.config = {
             theme: {
@@ -25,21 +25,55 @@
     </script>
 </head>
 
-<body class="">
+<body class="bg-black text-green-400 font-lcd">
+    <!-- locker -->
     <div id="locking" class="fixed inset-0 z-50 bg-black font-lcd text-2xl text-green-400
             transition-all duration-700 ease-in-out">
         <div id="lock-text" class="mt-[15%]">
-            <p class="mb-4">Welcome to my Portfolio, Visitor!</p>
+            <p id="line1" class="mb-4"></p>
 
-            <div  class="flex items-center gap-2">
-                <span>What can I call you?:</span>
+            <div id="line2" class="flex items-center gap-2">
+                <span id="prompt"></span>
                 <input id="visitor_name" type="text" autofocus autocomplete="off"
                     class="bg-transparent outline-none border-none text-green-400 caret-green-400 w-48">
             </div>
         </div>
     </div>
+
+    <!-- header -->
+    <header>
+        <nav class="bg-transparent text-green-400 font-lcd text-lg p-4 flex justify-center items-center align-center">
+            <div class="flex items-center gap-8">
+                <a class="homeHeader" href="/" class="hover:text-green-600 transition-colors duration-300">Home</a>
+                <a class="aboutHeader" href="/about"
+                    class="hover:text-green-600 transition-colors duration-300">About</a>
+                <a class="projectsHeader" href="/projects"
+                    class="hover:text-green-600 transition-colors duration-300">Projects</a>
+                <a class="contactHeader" href="/contact"
+                    class="hover:text-green-600 hover:cursor transition-colors duration-300">Contact</a>
+            </div>
+            <div id="clock" class="font-lcd text-lg"></div>
+        </nav>
+        <hr class="border-green-400">
+    </header>
+
+
+    <main>
+        <!-- hero -->
+        <section>
+            <div id="heroLine1" class="text-2xl font-pixel text-green-400"></div>
+
+            <div id="heroLine2" class="text-xl font-pixel text-green-400"></div>
+            <div class="flex flex-col flex-wrap items-center gap-2">
+                <div id="heroLine3" class="text-lg font-pixel text-green-400"></div>
+                <div id="heroLine4" class="text-lg font-pixel text-green-400"></div>
+                <div id="heroLine5" class="text-lg font-pixel text-green-400"></div>
+            </div>
+        </section>
+    </main>
+
     <!-- script -->
-    <script src="/portfolio/js/main.js"></script>
+    <script src="/js/main.js"></script>
 </body>
 
 </html>

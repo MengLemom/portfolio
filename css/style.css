@@ -6,3 +6,8 @@
 @keyframes blink {
     50% { opacity: 0; }
   }
+.cursorPoint::before{
+    content: ">";
+    margin-right: 4px;
+    /* animation: blink 1s steps(1) infinite; */
+}

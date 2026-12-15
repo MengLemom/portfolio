@@ -25,7 +25,7 @@
     </script>
 </head>
 
-<body class="bg-black text-green-400 font-lcd">
+<body class="h-dvh bg-black text-green-400 font-lcd">
     <!-- locker -->
     <div id="locking" class="fixed inset-0 z-50 bg-black font-lcd text-2xl text-green-400
             transition-all duration-700 ease-in-out">
@@ -43,7 +43,7 @@
     <!-- header -->
     <header>
         <nav class="bg-transparent text-green-400 font-lcd text-lg p-4 flex justify-center items-center align-center">
-            <div class="flex items-center gap-8">
+            <div class="flex items-center gap-32">
                 <a class="homeHeader" href="/" class="hover:text-green-600 transition-colors duration-300">Home</a>
                 <a class="aboutHeader" href="/about"
                     class="hover:text-green-600 transition-colors duration-300">About</a>
@@ -61,13 +61,17 @@
     <main>
         <!-- hero -->
         <section>
-            <div id="heroLine1" class="text-2xl font-pixel text-green-400"></div>
+            <div class="my-8  mx-24 border border-green-400 p-16 flex flex-col items-center gap-4">
+                <div id="heroLine1" class="text-2xl font-pixel text-green-400"></div>
 
-            <div id="heroLine2" class="text-xl font-pixel text-green-400"></div>
-            <div class="flex flex-col flex-wrap items-center gap-2">
-                <div id="heroLine3" class="text-lg font-pixel text-green-400"></div>
-                <div id="heroLine4" class="text-lg font-pixel text-green-400"></div>
-                <div id="heroLine5" class="text-lg font-pixel text-green-400"></div>
+                <div id="heroLine2" class="text-xl font-pixel text-green-400"></div>
+                <div class="flex flex-col flex-wrap items-center gap-8">
+                    <div id="heroLine3" class="text-lg font-pixel text-green-400"></div>
+                    <div id="heroLine4" class="text-lg font-pixel text-green-400"></div>
+                    <div id="heroLine5" class="text-lg font-pixel text-green-400 "></div>
+                    <div id="heroLine6" class="text-lg font-pixel text-green-400"></div>
+                    <div id="heroPic" class="text-lg font-pixel text-green-400 size-60 flex flex-row gap-6"></div>
+                </div>
             </div>
         </section>
     </main>

@@ -1,14 +1,22 @@
 
 //DOM elements
+  //locking
 const locking = document.getElementById("locking");
 const nameInput = document.getElementById("visitor_name");
+  //header
 const header = document.querySelector("header");
 const homeHeader = document.querySelector(".homeHeader");
 const aboutHeader = document.querySelector(".aboutHeader");
 const projectsHeader = document.querySelector(".projectsHeader");
 const contactHeader = document.querySelector(".contactHeader");
+  //hero
 const heroLine3 = document.getElementById("heroLine3");
 const heroLine4 = document.getElementById("heroLine4");
+const heroLine5 = document.getElementById("heroLine5");
+const heroLine6 = document.getElementById("heroLine6");
+const heroPic = document.getElementById("heroPic");
+
+
 locking.addEventListener("click", () =>
   nameInput.focus()
 );
@@ -74,62 +82,92 @@ async function bootHero() {
   await typeText(heroLine3, `Name`, 30);
   await sleep(400);
   await typeText(heroLine4, `What Can I Do?`, 30);
+  await sleep(400);
+  await typeText(heroLine5, `Myself`, 30);
+  await sleep(400);
+  await typeText(heroLine6, `Programming Languages`, 30);
 }
+
+//retype animation
 const busy = new WeakSet();
 async function retype(el, text) {
   if(busy.has(el)) return;
   busy.add(el);
-
-
   el.classList.add("cursor");
   await eraseText(el, 100);
   await typeText(el, text, 100);
   el.classList.remove("cursor");
-
   await sleep(3000);
   busy.delete(el);
 }
 async function retypeforHero(el, text) {
   if(busy.has(el)) return;
   busy.add(el);
-
-
   el.classList.add("cursor");
-  await eraseText(el, 100);
-  await typeText(el, text, 30);
+  await eraseText(el, 20);
+  await typeText(el, text, 20);
   el.classList.remove("cursor");
-
   // busy.delete(el);
 }
+function injectHtml(el,input){
+  el.innerHTML = input;
+}
 
-// function headerAnimation() {
+function hoverCursorPoint(el) {
+    el.addEventListener("mouseenter", () => el.classList.add("cursorPoint"));
+    el.addEventListener("mouseleave", () => el.classList.remove("cursorPoint"));
+}
+[heroLine3, heroLine4, heroLine5, heroLine6].forEach(hoverCursorPoint);
 
-
-
-
-//   homeHeader.addEventListener("mouseover", () => {
-//     homeHeader.classList.add("cursor");
-//     eraseText(homeHeader, 30).then(() => typeText(homeHeader, "Home", 30));
-//   });
-//   aboutHeader.addEventListener("mouseover", () => {
-
-//     eraseText(aboutHeader, 30).then(() => typeText(aboutHeader, "About", 30));
-//   });
-//   projectsHeader.addEventListener("mouseover", () => {
-//     eraseText(projectsHeader, 30).then(() => typeText(projectsHeader, "Projects", 30));
-//   });
-//   contactHeader.addEventListener("mouseover", () => {
-//     eraseText(contactHeader, 30).then(() => typeText(contactHeader, "Contact", 30));
-//   });
-
+// async function addCursorPoint(el) {
+//   el.classList.add("cursorPoint");
 // }
+// async function removeCursorPoint(el) {
+//   el.classList.remove("cursorPoint");
+// }
+// let csharp = `<svg xmlns="http://www.w3.org/2000/svg" width="36px" height="36px" viewBox="0 0 32 32" fill="currentColor">
+// <path d="M27.6947 22.9999C27.883 22.6617 28 22.2807 28 21.9385V10.0613C28 9.71913 27.8831 9.33818 27.6947 9L16 16L27.6947 22.9999Z" fill="#050505"/>
+// <path d="M17.0395 29.7433L26.9611 23.8047C27.2469 23.6336 27.5067 23.3382 27.695 23L16.0003 16L4.30566 23C4.49398 23.3382 4.75382 23.6337 5.03955 23.8047L14.9611 29.7433C15.5326 30.0855 16.468 30.0855 17.0395 29.7433Z" fill="#140818"/>
+// <path d="M27.6947 8.99996C27.5064 8.6617 27.2465 8.36629 26.9608 8.19521L17.0392 2.25662C16.4677 1.91446 15.5323 1.91446 14.9608 2.25662L5.03922 8.19521C4.46761 8.53729 4 9.37709 4 10.0613V21.9386C4 22.2807 4.11694 22.6618 4.30533 23L16 16L27.6947 8.99996Z" fill="#0a090a"/>
+// <path d="M16.0385 24C11.6061 24 8 20.4112 8 16C8 11.5888 11.6061 8 16.0385 8C18.8458 8 21.4674 9.47569 22.919 11.8618L19.4765 13.9265C18.7492 12.736 17.4399 12 16.0385 12C13.8222 12 12.0193 13.7944 12.0193 16C12.0193 18.2056 13.8222 20 16.0385 20C17.4362 20 18.7421 19.2681 19.4707 18.0832L22.9205 20.1359C21.4692 22.5234 18.8467 24 16.0385 24Z" fill="white"/>
+// <path fill-rule="evenodd" clip-rule="evenodd" d="M25.0001 13V13.9974H22.9999V13H22.0001V13.9974H21V15H22.0001V16.9948H21V18H22.0001V19H22.9999L23 18H25.0001V19H25.9999V18H27V17H25.9999V15H27V13.9974H25.9999V13H25.0001ZM25.0001 17V15H22.9999V16.9948L25.0001 17Z" fill="white"/>
+// </svg>`;
+
+let csharp = `<svg xmlns="http://www.w3.org/2000/svg" width="36px" height="36px" viewBox="0 0 32 32" fill="currentColor">
+<defs>
+  <mask id="csharp-knockout" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+    <rect width="32" height="32" fill="white"/>
+    <g transform="translate(14.8 16) scale(0.78) translate(-16 -16)" fill="black">
+      <path d="M16.0385 24C11.6061 24 8 20.4112 8 16C8 11.5888 11.6061 8 16.0385 8C18.8458 8 21.4674 9.47569 22.919 11.8618L19.4765 13.9265C18.7492 12.736 17.4399 12 16.0385 12C13.8222 12 12.0193 13.7944 12.0193 16C12.0193 18.2056 13.8222 20 16.0385 20C17.4362 20 18.7421 19.2681 19.4707 18.0832L22.9205 20.1359C21.4692 22.5234 18.8467 24 16.0385 24Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M25.0001 13V13.9974H22.9999V13H22.0001V13.9974H21V15H22.0001V16.9948H21V18H22.0001V19H22.9999L23 18H25.0001V19H25.9999V18H27V17H25.9999V15H27V13.9974H25.9999V13H25.0001ZM25.0001 17V15H22.9999V16.9948L25.0001 17Z"/>
+    </g>
+  </mask>
+</defs>
+<polygon points="16,2.5 27.5,9.2 27.5,22.8 16,29.5 4.5,22.8 4.5,9.2"
+  mask="url(#csharp-knockout)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+</svg>`;
+
+let html = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-filetype-html" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zm-9.736 7.35v3.999h-.791v-1.714H1.79v1.714H1V11.85h.791v1.626h1.682V11.85h.79Zm2.251.662v3.337h-.794v-3.337H4.588v-.662h3.064v.662zm2.176 3.337v-2.66h.038l.952 2.159h.516l.946-2.16h.038v2.661h.715V11.85h-.8l-1.14 2.596H9.93L8.79 11.85h-.805v3.999zm4.71-.674h1.696v.674H12.61V11.85h.79v3.325Z"/>
+</svg>`;
+let css = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-css" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M14 0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V0zM4.59 7.498q-.908 0-1.455.508-.547.507-.547 1.484v3.106q0 .986.527 1.484t1.406.498q.576 0 1.016-.224.45-.225.703-.674.255-.45.254-1.114v-.185h-1.22v.176q0 .449-.186.683t-.527.235q-.372-.01-.557-.264-.186-.255-.186-.752V9.686q0-.547.166-.811.177-.264.577-.264.321 0 .517.225.195.224.195.693v.205h1.23V9.52q0-.674-.243-1.124a1.55 1.55 0 0 0-.664-.673q-.42-.225-1.006-.225m4.214-.01q-.586 0-1.006.244a1.67 1.67 0 0 0-.635.674 2.1 2.1 0 0 0-.225.996q0 .753.293 1.182.304.42.967.732l.469.215q.44.186.625.43.186.244.186.635 0 .478-.166.703-.157.224-.528.224-.36 0-.547-.244-.185-.243-.205-.752H6.87q.02.996.498 1.524.479.527 1.387.527t1.416-.518.508-1.484q0-.81-.332-1.289-.333-.479-1.045-.79l-.45-.196q-.39-.166-.556-.381-.165-.214-.166-.576 0-.4.166-.596.175-.195.508-.195.36 0 .508.234.156.234.175.703h1.123q-.03-.976-.498-1.484-.468-.518-1.308-.518m4.057 0q-.585 0-1.006.244a1.67 1.67 0 0 0-.634.674 2.1 2.1 0 0 0-.225.996q0 .753.293 1.182.303.42.967.732l.469.215q.438.186.625.43.185.244.185.635 0 .478-.166.703-.156.224-.527.224-.361.001-.547-.244-.186-.243-.205-.752h-1.162q.02.996.498 1.524.479.527 1.386.527.909 0 1.417-.518.507-.517.507-1.484 0-.81-.332-1.289t-1.045-.79l-.449-.196q-.39-.166-.556-.381-.166-.214-.166-.576 0-.4.165-.596.177-.195.508-.195.361 0 .508.234.156.234.176.703h1.123q-.03-.976-.498-1.484-.47-.518-1.309-.518"/>
+</svg>`;
+let javascript = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-javascript" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M14 0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zM9.053 7.596v3.127l-.007 1.752q0 .498-.186.752t-.556.263q-.342 0-.528-.234-.185-.234-.185-.684v-.175H6.37v.185q0 .665.253 1.113.255.45.703.674.44.225 1.016.225.88 0 1.406-.498.527-.498.527-1.485l.007-1.752V7.596zm3.808-.108q-.585 0-1.006.244a1.67 1.67 0 0 0-.634.674 2.1 2.1 0 0 0-.225.996q0 .753.293 1.182.303.42.967.732l.469.215q.438.186.625.43.185.244.185.635 0 .478-.166.703-.156.224-.527.224-.361.001-.547-.244-.186-.243-.205-.752h-1.162q.02.996.498 1.524.479.527 1.386.527.909 0 1.417-.518.507-.517.507-1.484 0-.81-.332-1.289t-1.045-.79l-.449-.196q-.39-.166-.556-.381-.166-.214-.166-.576 0-.4.165-.596.177-.195.508-.195.361 0 .508.234.156.234.176.703h1.123q-.03-.976-.498-1.484-.47-.518-1.309-.518"/>
+</svg>`;
+//show pic
+const showpic = `${html} ${css} ${javascript} ${csharp}`;
+
+//long text
+const heroline5Text = `As You Know My Name, I Am Also A Student Of Royal University \n 
+Of Phnom Penh(RUPP) As Of Now I Am Currently Studying Information Technology At 3rd Year. \n
+ I Am Also A Self-Taught Programmer, I Can Help You With Web Development, To Know What Kind Of Language I Can Use,\n
+  You Can Go To Languages Section`;
 
 
-
-
-
-//execute
-
+//event listeners
+  //hover
 homeHeader.addEventListener("mouseover", () => {
   retype(homeHeader, "Home");
 });
@@ -142,12 +180,23 @@ projectsHeader.addEventListener("mouseover", () => {
 contactHeader.addEventListener("mouseover", () => {
   retype(contactHeader, "Contact");
 });
+
+
+//clicked
 heroLine3.addEventListener("click", () => {
   retypeforHero(heroLine3, "My Name is Phan Pengmeng, You can also call me Lemom(nickname)", 10);
 });
 heroLine4.addEventListener("click", () => {
-  retypeforHero(heroLine4, "I can help you with web development, programming, and more!", 10);
+  retypeforHero(heroLine4, "I can help you with web development, programming, and to know more go to my projects!", 10);
 });
+heroLine5.addEventListener("click", () => {
+  retypeforHero(heroLine5, heroline5Text, 10);
+});
+heroLine6.addEventListener("click", () => {
+  retypeforHero(heroLine6, "I am can using several programming languages. such as HTML, CSS, JavaScript and C#", 10);
+  injectHtml(heroPic,showpic);
+});
+
 
 // main function
 boot();

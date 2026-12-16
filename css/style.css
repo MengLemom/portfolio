@@ -11,3 +11,10 @@
     margin-right: 4px;
     /* animation: blink 1s steps(1) infinite; */
 }
+input, textarea {
+  caret-color: #33ff66;
+  background: transparent;
+  color: #33ff66;
+  font-family: "VT323", monospace;
+  outline: none;
+}

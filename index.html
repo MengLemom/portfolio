@@ -70,11 +70,24 @@
                     <div id="heroLine4" class="text-lg font-pixel text-green-400"></div>
                     <div id="heroLine5" class="text-lg font-pixel text-green-400 "></div>
                     <div id="heroLine6" class="text-lg font-pixel text-green-400"></div>
-                    <div id="heroPic" class="text-lg font-pixel text-green-400 size-60 flex flex-row gap-6"></div>
+                    <div id="heroPic" class="text-lg font-pixel text-green-400 size-20 flex flex-row gap-6"></div>
                 </div>
-                <input type="text" id="inputTextbox" class="border bg-transparent border-green-400
-                 outline-none text-green-400 caret-green-400 w-full" placeholder=">Input Some Commend">
+                <div id="term" class="w-full">
+                    <div id="out"></div>
+                    <form id="form" autocomplete="off">
+                        <input type="text" id="cmd" class="border bg-transparent border-green-400
+                        outline-none text-green-400 caret-green-400 w-full px-4" placeholder=">Input Some Commend"
+                        autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+                    </form>
+                    <div id="keys">
+                        <p>:help for list off command</p>
+                        <button type="button" data-k="up">↑</button>
+                        <button type="button" data-k="down">↓</button>
+                        <button type="button" data-k="tab">TAB</button>
+                    </div>
+                </div>
             </div>
+
         </section>
     </main>
 

@@ -9,6 +9,14 @@
 .cursorPoint::before{
     content: ">";
     margin-right: 4px;
+    font-weight: bold;
+    /* animation: blink 1s steps(1) infinite; */
+}
+.cursorPoint::after{
+    content: "<";
+    margin-left: 4px;
+
+    font-weight: bold;
     /* animation: blink 1s steps(1) infinite; */
 }
 input, textarea {

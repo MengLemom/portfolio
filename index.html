@@ -25,7 +25,7 @@
     </script>
 </head>
 
-<body class="h-dvh bg-black text-green-400 font-lcd">
+<body class="w-screen h-screen overflow-hidden bg-black text-green-400 font-lcd">
     <!-- locker -->
     <div id="locking" class="fixed inset-0 z-50 bg-black font-lcd text-2xl text-green-400
             transition-all duration-700 ease-in-out">
@@ -47,7 +47,7 @@
                 <a class="homeHeader" href="/" class="hover:text-green-600 transition-colors duration-300">Home</a>
                 <a class="aboutHeader" href="/about"
                     class="hover:text-green-600 transition-colors duration-300">About</a>
-                <a class="projectsHeader" href="/projects"
+                <a class="projectsHeader" href="/public/project.html"
                     class="hover:text-green-600 transition-colors duration-300">Projects</a>
                 <a class="contactHeader" href="/contact"
                     class="hover:text-green-600 hover:cursor transition-colors duration-300">Contact</a>
@@ -61,7 +61,7 @@
     <main>
         <!-- hero -->
         <section>
-            <div class="my-8  mx-24 border border-green-400 p-16 flex flex-col items-center gap-4">
+            <div class="w-full my-4 max-w-6xl mx-auto p-8 border border-green-400 flex flex-col items-center gap-4">
                 <div id="heroLine1" class="text-2xl font-pixel text-green-400"></div>
 
                 <div id="heroLine2" class="text-xl font-pixel text-green-400"></div>
@@ -73,11 +73,11 @@
                     <div id="heroPic" class="text-lg font-pixel text-green-400 size-20 flex flex-row gap-6"></div>
                 </div>
                 <div id="term" class="w-full">
-                    <div id="out"></div>
+                    <div id="out" class="h-[200px] overflow-y-auto custom-scrollbar"></div>
                     <form id="form" autocomplete="off">
                         <input type="text" id="cmd" class="border bg-transparent border-green-400
-                        outline-none text-green-400 caret-green-400 w-full px-4" placeholder=">Input Some Commend"
-                        autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+                        outline-none text-green-400 caret-green-400 w-full px-4 " placeholder=">Input Some Commend"
+                            autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
                     </form>
                     <div id="keys">
                         <p>:help for list off command</p>

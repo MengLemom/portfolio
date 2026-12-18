@@ -26,3 +26,19 @@ input, textarea {
   font-family: "VT323", monospace;
   outline: none;
 }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #1e1e2e;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #33ff66;
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #aef1bf;
+}

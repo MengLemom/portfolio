@@ -205,24 +205,74 @@ const commands = {
     }
     return `Error: '${arg}' not found`;
   },
-  clear: () => null,
+  clear: () =>{ out.innerHTML = ""; return null; },
 };
 
 //clearing command handling
-const result =commands[commands]?.(arg);
-if(commands === "clear"){
-  out.innerHTML = "";
-}else{
-  out.innerHTML += `<div>${result}</div>`;
-}
+// const result =commands[commands]?.(arg);
+// if(commands === "clear"){
+//   out.innerHTML = "";
+// }else{
+//   out.innerHTML += `<div class="text-red-900">${result}</div>`;
+// }
 
 function print(text){
   const div = document.createElement("div");
   div.textContent = text;
   div.style.whiteSpace = "pre-wrap";
   out.appendChild(div);
-  window.scrollTo(0,document.body.scrollHeight);
+  out.scrollTop = out.scrollHeight;
 }
+
+form.addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const raw = cmd.value.trim();
+  print(">"+raw);
+  if(raw){
+    history.push(raw);
+    const [name,...rest] =raw.split(/\s+/);
+    const fn = commands[name.toLowerCase()];
+    const result = fn ? fn(rest.join("")) : `Unknown command: ${name}`;
+    if(result) print(result);
+  }
+  hIndex = history.length;
+  cmd.value="";
+  cmd.focus();
+})
+// history and tab on a physical keyboard
+cmd.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp")   { e.preventDefault(); nav(-1); }
+  if (e.key === "ArrowDown") { e.preventDefault(); nav(1); }
+  if (e.key === "Tab")       { e.preventDefault(); complete(); }
+});
+
+function nav(d) {
+  hIndex = Math.min(Math.max(hIndex + d, 0), history.length);
+  cmd.value = history[hIndex] || "";
+}
+
+function complete() {
+  const [name, arg = ""] = cmd.value.split(/\s+/);
+  if (cmd.value.includes(" ")) {
+    const m = projects.filter(p => p.startsWith(arg));
+    if (m.length === 1) cmd.value = `${name} ${m[0]}`;
+  } else {
+    const m = Object.keys(commands).filter(c => c.startsWith(name));
+    if (m.length === 1) cmd.value = m[0] + " ";
+  }
+}
+
+// phone buttons
+document.getElementById("keys").addEventListener("click", (e) => {
+  const k = e.target.dataset.k;
+  if (k === "up") nav(-1);
+  if (k === "down") nav(1);
+  if (k === "tab") complete();
+  cmd.focus();
+});
+
+// tapping anywhere focuses the input
+document.getElementById("term").addEventListener("click", () => cmd.focus());
 
 // main function
 boot();

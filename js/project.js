@@ -7,6 +7,9 @@ const projectsHeader = document.querySelector(".projectsHeader");
 const contactHeader = document.querySelector(".contactHeader");
     //container
 const container = document.getElementById("container");
+const pic1 = document.getElementById("picture1");
+const pic2 = document.getElementById("picture2");
+const pic3 = document.getElementById("picture3");
 
 //sleep function
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -37,7 +40,22 @@ async function retype(el, text) {
   await sleep(3000);
   busy.delete(el);
 }
+function addHtml(el,scr){
+    el.innerHTML = scr;
+}
 
+//return to static gif
+function returnStatic(el){
+    sleep(50);
+    el.addEventListener("mouseleave",()=>{ el.innerHTML = `<img class="round-xl" src="/public/img/static.gif" alt="">`});
+}
+[pic1,pic2,pic3].forEach(returnStatic);
+
+
+//scr
+staticpic1 = `<img class="" src="/public/img/cambodia-culture-and-heritage-static.png" alt="">`;
+staticpic2 = `<img class="" src="/public/img/rincoffee-static.png" alt="">`;
+staticpic3 = `<img class="" src="/public/img/portfolio.png" alt="">`
 //event listeners
   //hover
 homeHeader.addEventListener("mouseover", () => {
@@ -53,17 +71,13 @@ contactHeader.addEventListener("mouseover", () => {
   retype(contactHeader, "Contact");
 });
 
-//horizontal scroll function
-container.addEventListener("wheel", (e) => {
-  if (e.deltaY === 0) return; // already a horizontal scroll (trackpad), leave it alone
-
-  const atStart = container.scrollLeft <= 0 && e.deltaY < 0;
-  const atEnd =
-    container.scrollLeft + container.clientWidth >= container.scrollWidth - 1 &&
-    e.deltaY > 0;
-
-  if (atStart || atEnd) return; // let the page scroll normally at the edges
-
-  e.preventDefault();
-  container.scrollLeft += e.deltaY;
-}, { passive: false });
+    //project picture
+pic1.addEventListener("mouseover",()=>{
+    addHtml(pic1,staticpic1);
+});
+pic2.addEventListener("mouseover",()=>{
+    addHtml(pic2,staticpic2);
+})
+pic3.addEventListener("mousemove",()=>{
+    addHtml(pic3,staticpic3);
+})

@@ -1,25 +1,30 @@
 
 //DOM elements
-  //locking sElement
+//locking sElement
 const locking = document.getElementById("locking");
 const nameInput = document.getElementById("visitor_name");
-  //header sElement
+//header sElement
 const header = document.querySelector("header");
 const homeHeader = document.querySelector(".homeHeader");
 const aboutHeader = document.querySelector(".aboutHeader");
 const projectsHeader = document.querySelector(".projectsHeader");
 const contactHeader = document.querySelector(".contactHeader");
-  //hero sElement 
+//hero sElement 
 const heroLine3 = document.getElementById("heroLine3");
 const heroLine4 = document.getElementById("heroLine4");
 const heroLine5 = document.getElementById("heroLine5");
 const heroLine6 = document.getElementById("heroLine6");
 const heroPic = document.getElementById("heroPic");
 
-  //CMD sElement
+//CMD sElement
 const out = document.getElementById("out");
 const cmd = document.getElementById("cmd");
 const form = document.getElementById("form");
+
+//loading sElement
+const loading = document.getElementById("loading");
+const projectID = document.getElementById("projectID");
+const mainScreen = document.getElementById("mainScreen");
 
 locking.addEventListener("click", () =>
   nameInput.focus()
@@ -33,7 +38,7 @@ nameInput.focus();
 nameInput.addEventListener("keydown", async (e) => {
   if (e.key != "Enter")
     return;
-  
+
   locking.classList.add("-translate-y-full", "opacity-0");
   setTimeout(() => locking.remove(), 700);
 
@@ -64,7 +69,7 @@ async function boot() {
   const prompt = document.getElementById("prompt");
   const input = document.getElementById("visitor_name");
 
-  
+
   await sleep(500); // short pause before starting
   await typeText(line1, "Welcome to my Portfolio, Visitor!", 60);
   await sleep(400);
@@ -95,7 +100,7 @@ async function bootHero() {
 //retype animation
 const busy = new WeakSet();
 async function retype(el, text) {
-  if(busy.has(el)) return;
+  if (busy.has(el)) return;
   busy.add(el);
   el.classList.add("cursor");
   await eraseText(el, 100);
@@ -105,7 +110,7 @@ async function retype(el, text) {
   busy.delete(el);
 }
 async function retypeforHero(el, text) {
-  if(busy.has(el)) return;
+  if (busy.has(el)) return;
   busy.add(el);
   el.classList.add("cursor");
   await eraseText(el, 20);
@@ -113,13 +118,13 @@ async function retypeforHero(el, text) {
   el.classList.remove("cursor");
   // busy.delete(el);
 }
-function injectHtml(el,input){
+function injectHtml(el, input) {
   el.innerHTML = input;
 }
 
 function hoverCursorPoint(el) {
-    el.addEventListener("mouseenter", () => el.classList.add("cursorPoint"));
-    el.addEventListener("mouseleave", () => el.classList.remove("cursorPoint"));
+  el.addEventListener("mouseenter", () => el.classList.add("cursorPoint"));
+  el.addEventListener("mouseleave", () => el.classList.remove("cursorPoint"));
 }
 [heroLine3, heroLine4, heroLine5, heroLine6].forEach(hoverCursorPoint);
 
@@ -158,7 +163,7 @@ Of Phnom Penh(RUPP) As Of Now I Am Currently Studying Information Technology At 
 
 
 //event listeners
-  //hover
+//hover
 homeHeader.addEventListener("mouseover", () => {
   retype(homeHeader, "Home");
 });
@@ -185,27 +190,39 @@ heroLine5.addEventListener("click", () => {
 });
 heroLine6.addEventListener("click", () => {
   retypeforHero(heroLine6, "I am can using several programming languages. such as HTML, CSS, JavaScript and C#", 10);
-  injectHtml(heroPic,showpic);
+  injectHtml(heroPic, showpic);
+});
+
+//loading 
+  //home > project
+projectID.addEventListener("click", () => {
+  mainScreen.innerHTML = `<div id="loading">LOADING PROJECTS<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
+ // loadingAnimation(loading);
+  //clearInterval(timer);
+  setTimeout(()=>{
+    window.location.href = "/public/project.html"
+  },1200);
+  
 });
 
 //CMD
-  //cmd storage
+//cmd storage
 const projects = ["Cambodia culture & heritage"];
 const history = [];
 let hIndex = 0;
 
-  //cmd command
+//cmd command
 const commands = {
   help: () => "Command: help, ls, open <name>,clear",
   ls: () => projects.join("\n"),
   open: (arg) => {
     if (!arg) return "Usage: open <project-name>";
-    if(projects.includes(arg)){
+    if (projects.includes(arg)) {
       return `Opening ${arg}...`;
     }
     return `Error: '${arg}' not found`;
   },
-  clear: () =>{ out.innerHTML = ""; return null; },
+  clear: () => { out.innerHTML = ""; return null; },
 };
 
 //clearing command handling
@@ -216,7 +233,7 @@ const commands = {
 //   out.innerHTML += `<div class="text-red-900">${result}</div>`;
 // }
 
-function print(text){
+function print(text) {
   const div = document.createElement("div");
   div.textContent = text;
   div.style.whiteSpace = "pre-wrap";
@@ -224,26 +241,26 @@ function print(text){
   out.scrollTop = out.scrollHeight;
 }
 
-form.addEventListener("submit",(e)=>{
+form.addEventListener("submit", (e) => {
   e.preventDefault();
   const raw = cmd.value.trim();
-  print(">"+raw);
-  if(raw){
+  print(">" + raw);
+  if (raw) {
     history.push(raw);
-    const [name,...rest] =raw.split(/\s+/);
+    const [name, ...rest] = raw.split(/\s+/);
     const fn = commands[name.toLowerCase()];
     const result = fn ? fn(rest.join("")) : `Unknown command: ${name}`;
-    if(result) print(result);
+    if (result) print(result);
   }
   hIndex = history.length;
-  cmd.value="";
+  cmd.value = "";
   cmd.focus();
 })
 // history and tab on a physical keyboard
 cmd.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowUp")   { e.preventDefault(); nav(-1); }
+  if (e.key === "ArrowUp") { e.preventDefault(); nav(-1); }
   if (e.key === "ArrowDown") { e.preventDefault(); nav(1); }
-  if (e.key === "Tab")       { e.preventDefault(); complete(); }
+  if (e.key === "Tab") { e.preventDefault(); complete(); }
 });
 
 function nav(d) {

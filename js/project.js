@@ -47,15 +47,15 @@ function addHtml(el,scr){
 //return to static gif
 function returnStatic(el){
     sleep(50);
-    el.addEventListener("mouseleave",()=>{ el.innerHTML = `<img class="round-xl" src="/public/img/static.gif" alt="">`});
+    el.addEventListener("mouseleave",()=>{ el.innerHTML = `<img class="w-full h-full object-cover block" src="/public/img/static.gif" alt="">`});
 }
 [pic1,pic2,pic3].forEach(returnStatic);
 
 
 //scr
-staticpic1 = `<img class="" src="/public/img/cambodia-culture-and-heritage-static.png" alt="">`;
-staticpic2 = `<img class="" src="/public/img/rincoffee-static.png" alt="">`;
-staticpic3 = `<img class="" src="/public/img/portfolio.png" alt="">`
+staticpic1 = `<img class="w-full h-full object-cover block" src="/public/img/cambodia-culture-and-heritage-static.png" alt="">`;
+staticpic2 = `<img class="w-full h-full object-cover block" src="/public/img/rincoffee-static.png" alt="">`;
+staticpic3 = `<img class="w-full h-full object-cover block" src="/public/img/portfolio.png" alt="">`
 //event listeners
   //hover
 homeHeader.addEventListener("mouseover", () => {

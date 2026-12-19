@@ -18,6 +18,7 @@
                 extend: {
                     fontFamily: {
                         lcd: ['"VT323"', "monospace"],
+                        pixel: ['"Pixelify Sans"', "monospace"],
                     },
                 },
             },
@@ -44,13 +45,13 @@
     <header>
         <nav class="bg-transparent text-green-400 font-lcd text-lg p-4 flex justify-center items-center align-center">
             <div class="flex items-center gap-32">
-                <a class="homeHeader" href="/" class="hover:text-green-600 transition-colors duration-300">Home</a>
-                <a class="aboutHeader" href="/about"
-                    class="hover:text-green-600 transition-colors duration-300">About</a>
-                <a class="projectsHeader" href="/public/project.html"
-                    class="hover:text-green-600 transition-colors duration-300">Projects</a>
-                <a class="contactHeader" href="/contact"
-                    class="hover:text-green-600 hover:cursor transition-colors duration-300">Contact</a>
+                <a id="homeID" href="/" class="hover:text-green-600 transition-colors duration-300 homeHeader">Home</a>
+                <a id="aboutID" href="/about"
+                    class="hover:text-green-600 transition-colors duration-300 aboutHeader">About</a>
+                <a id="projectID" href="#"
+                    class="hover:text-green-600 transition-colors duration-300 projectsHeader">Projects</a>
+                <a id="contactID" href="/contact"
+                    class="hover:text-green-600 hover:cursor transition-colors duration-300 contactHeader">Contact</a>
             </div>
             <div id="clock" class="font-lcd text-lg"></div>
         </nav>
@@ -58,7 +59,7 @@
     </header>
 
 
-    <main>
+    <main id="mainScreen">
         <!-- hero -->
         <section>
             <div class="w-full my-4 max-w-6xl mx-auto p-8 border border-green-400 flex flex-col items-center gap-4">

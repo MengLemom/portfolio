@@ -290,7 +290,7 @@ let hIndex = 0;
 
 //cmd command
 const commands = {
-  help: () => "Commands: help, ls, open <name>, clear, lsproject",
+  help: () => "Commands: help, ls, open <project name>, clear, lsproject",
   ls: () => showPage.join("\n"),
   lsproject: () => projects.join("\n"),
   open: (arg) => {

@@ -41,7 +41,7 @@ nameInput.focus();
 
 //clock function
 function tick() {
-    clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
+  clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
 }
 tick();
 setInterval(tick, 1000);
@@ -50,8 +50,9 @@ nameInput.addEventListener("keydown", async (e) => {
   if (e.key != "Enter")
     return;
 
-  locking.classList.add("-translate-y-full", "opacity-0");
-  setTimeout(() => locking.remove(), 700);
+  //remember the name for next visit (only if the visitor typed one)
+  if (nameInput.value.trim()) saveName(nameInput.value.trim());
+  unlock();
 
   await bootHero();
   // document.getElementById("typed").textContent = "";
@@ -205,49 +206,101 @@ heroLine6.addEventListener("click", () => {
 });
 
 //loading 
-  //home > project
-projectID.addEventListener("click", () => {
-  mainScreen.innerHTML = `<div id="loading">LOADING PROJECTS<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
- // loadingAnimation(loading);
-  //clearInterval(timer);
-  setTimeout(()=>{
-    window.location.href = "/public/project.html"
-  },1200);
-  
+//loading animation (3 dots)
+function loadingAnimation(el, label = "LOADING") {
+  let n = 0;
+  el.textContent = label;
+  const timer = setInterval(() => {
+    n = (n + 1) % 4;
+    el.textContent = label + ".".repeat(n);
+  }, 350);
+  return () => clearInterval(timer);
+}
+
+let stopLoading = null;
+
+//cover the screen with a loader (mainScreen is not touched, so nothing gets deleted)
+function goTo(label, url) {
+  if (document.getElementById("pageLoader")) return; //ignore double tap
+  const loader = document.createElement("div");
+  loader.id = "pageLoader";
+  loader.className = "fixed inset-0 z-40 bg-black text-green-400 font-lcd text-2xl flex items-center justify-center gap-3";
+  loader.innerHTML = `<span id="loadingText"></span><img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif" alt="">`;
+  document.body.appendChild(loader);
+  stopLoading = loadingAnimation(document.getElementById("loadingText"), `LOADING ${label}`);
+  setTimeout(() => {
+    window.location.href = url;
+  }, 1200);
+}
+
+//when the visitor comes back with the Back button
+window.addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  if (stopLoading) stopLoading();
+  document.getElementById("pageLoader")?.remove();
 });
-  //home > about
-aboutID.addEventListener("click", () => {
-  mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
-  setTimeout(()=>{
-    window.location.href = "/public/about.html"
-  },1200);
-  
+
+//home > project
+projectID.addEventListener("click", (e) => {
+  e.preventDefault();
+  goTo("PROJECTS", "/public/project.html");
 });
-  //home > contact
-contactID.addEventListener("click", () => {
-  mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
-  setTimeout(()=>{
-    window.location.href = "/public/contact.html"
-  },1200);
-  
+//home > about
+aboutID.addEventListener("click", (e) => {
+  e.preventDefault();
+  goTo("ABOUT", "/public/about.html");
 });
+//home > contact
+contactID.addEventListener("click", (e) => {
+  e.preventDefault();
+  goTo("CONTACT", "/public/contact.html");
+});
+
+//remember visitor
+function getSavedName() {
+  try { return localStorage.getItem("visitor_name"); }
+  catch { return null; }
+}
+
+function saveName(name) {
+  try { localStorage.setItem("visitor_name", name); }
+  catch {}
+}
+
+function unlock() {
+  nameInput.blur(); //so the phone keyboard does not pop up
+  locking.classList.add("-translate-y-full", "opacity-0", "pointer-events-none");
+  setTimeout(() => locking.remove(), 700); // matches duration-700
+}
+
+const saved = getSavedName();
+
+if (saved) {
+  nameInput.value = saved; //bootHero reads the name from here
+  unlock();                //returning visitor, skip the lock screen
+  bootHero();              //and show the hero content
+}
 
 //CMD
 //cmd storage
-const projects = ["Cambodia culture & heritage"];
+const showPage = ["project","about","contact"];
+const projects = ["Cambodia culture & heritage", "RinCoffee", "Portfolio"];
 const history = [];
 let hIndex = 0;
 
 //cmd command
 const commands = {
-  help: () => "Command: help, ls, open <name>,clear",
-  ls: () => projects.join("\n"),
+  help: () => "Commands: help, ls, open <name>, clear, lsproject",
+  ls: () => showPage.join("\n"),
+  lsproject: () => projects.join("\n"),
   open: (arg) => {
     if (!arg) return "Usage: open <project-name>";
-    if (projects.includes(arg)) {
-      return `Opening ${arg}...`;
-    }
-    return `Error: '${arg}' not found`;
+    arg = arg.toLowerCase();
+    if (!showPage.includes(arg)) return `Error: '${arg}' not found`;
+
+    goTo(arg.toUpperCase(), `/public/${arg}.html`);
+
+    return `Opening ${arg}...`;
   },
   clear: () => { out.innerHTML = ""; return null; },
 };
@@ -276,7 +329,7 @@ form.addEventListener("submit", (e) => {
     history.push(raw);
     const [name, ...rest] = raw.split(/\s+/);
     const fn = commands[name.toLowerCase()];
-    const result = fn ? fn(rest.join("")) : `Unknown command: ${name}`;
+    const result = fn ? fn(rest.join(" ")) : `Unknown command: ${name}`;
     if (result) print(result);
   }
   hIndex = history.length;
@@ -298,7 +351,7 @@ function nav(d) {
 function complete() {
   const [name, arg = ""] = cmd.value.split(/\s+/);
   if (cmd.value.includes(" ")) {
-    const m = projects.filter(p => p.startsWith(arg));
+    const m = showPage.filter(p => p.startsWith(arg));
     if (m.length === 1) cmd.value = `${name} ${m[0]}`;
   } else {
     const m = Object.keys(commands).filter(c => c.startsWith(name));
@@ -319,4 +372,4 @@ document.getElementById("keys").addEventListener("click", (e) => {
 document.getElementById("term").addEventListener("click", () => cmd.focus());
 
 // main function
-boot();
+if (!saved) boot();

@@ -2,14 +2,12 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <title>Phan Pengmeng</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans&family=Press+Start+2P&display=swap"
-        rel="stylesheet">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phan Pengmeng</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/css/style.css">
     <script>
@@ -26,9 +24,9 @@
     </script>
 </head>
 
-<body class="w-screen h-screen overflow-hidden bg-black text-green-400 font-lcd">
+<body class="w-full h-dvh overflow-hidden flex flex-col bg-black text-green-400 font-lcd">
     <!-- locker -->
-    <div id="locking" class="fixed inset-0 z-50 bg-black font-lcd text-2xl text-green-400
+    <div id="locking" class="fixed inset-0 z-50 bg-black font-lcd text-2xl text-green-400 px-4
             transition-all duration-700 ease-in-out">
         <div id="lock-text" class="mt-[15%]">
             <p id="line1" class="mb-4"></p>
@@ -42,57 +40,60 @@
     </div>
 
     <!-- header -->
-<header>
-    <nav class="bg-transparent text-green-400 font-lcd text-base sm:text-lg p-2 sm:p-4
+    <header class="shrink-0">
+        <nav class="bg-transparent text-green-400 font-lcd text-base sm:text-lg p-2 sm:p-4
                 flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-6">
-        <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1 sm:gap-x-12 md:gap-x-32">
-            <a id="homeID" href="/"
-                class="py-2 hover:text-green-600 transition-colors duration-300 homeHeader">Home</a>
-            <a id="aboutID" href="#"
-                class="py-2 hover:text-green-600 transition-colors duration-300 aboutHeader">About</a>
-            <a id="projectID" href="#"
-                class="py-2 hover:text-green-600 transition-colors duration-300 projectsHeader">Projects</a>
-            <a id="contactID" href="#"
-                class="py-2 hover:text-green-600 transition-colors duration-300 contactHeader">Contact</a>
-        </div>
-        <div id="clock" class="font-lcd text-base sm:text-lg"></div>
-    </nav>
-    <hr class="border-green-400">
-</header>
+            <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1 sm:gap-x-12 md:gap-x-32">
+                <a id="homeID" href="/"
+                    class="py-2 hover:text-green-600 transition-colors duration-300 homeHeader">Home</a>
+                <a id="aboutID" href="#"
+                    class="py-2 hover:text-green-600 transition-colors duration-300 aboutHeader">About</a>
+                <a id="projectID" href="#"
+                    class="py-2 hover:text-green-600 transition-colors duration-300 projectsHeader">Projects</a>
+                <a id="contactID" href="#"
+                    class="py-2 hover:text-green-600 transition-colors duration-300 contactHeader">Contact</a>
+            </div>
+            <div id="clock" class="font-lcd text-base sm:text-lg"></div>
+        </nav>
+        <hr class="border-green-400">
+    </header>
 
-
-    <main id="mainScreen">
+    <!-- main screen (only this part scrolls) -->
+    <main id="mainScreen" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-2">
         <!-- hero -->
         <section>
             <div class="w-full my-4 max-w-6xl mx-auto p-8 border border-green-400 flex flex-col items-center gap-4">
-                <div id="heroLine1" class="text-2xl font-pixel text-green-400"></div>
+                <div id="heroLine1" class="text-2xl font-pixel text-green-400 min-h-[2rem]"></div>
 
-                <div id="heroLine2" class="text-xl font-pixel text-green-400"></div>
+                <div id="heroLine2" class="text-xl font-pixel text-green-400 min-h-[1.75rem]"></div>
                 <div class="flex flex-col flex-wrap items-center gap-8">
-                    <div id="heroLine3" class="text-lg font-pixel text-green-400"></div>
-                    <div id="heroLine4" class="text-lg font-pixel text-green-400"></div>
-                    <div id="heroLine5" class="text-lg font-pixel text-green-400 "></div>
-                    <div id="heroLine6" class="text-lg font-pixel text-green-400"></div>
+                    <div id="heroLine3" class="text-lg font-pixel text-green-400 min-h-[1.5rem]"></div>
+                    <div id="heroLine4" class="text-lg font-pixel text-green-400 min-h-[1.5rem]"></div>
+                    <div id="heroLine5" class="text-lg font-pixel text-green-400 min-h-[1.5rem]"></div>
+                    <div id="heroLine6" class="text-lg font-pixel text-green-400 min-h-[1.5rem]"></div>
                     <div id="heroPic" class="text-lg font-pixel text-green-400 size-20 flex flex-row gap-6"></div>
                 </div>
                 <div id="term" class="w-full">
-                    <div id="out" class="h-[200px] overflow-y-auto custom-scrollbar"></div>
-                    <form id="form" autocomplete="off">
-                        <input type="text" id="cmd" class="border bg-transparent border-green-400
-                        outline-none text-green-400 caret-green-400 w-full px-4 " placeholder=">Input Some Commend"
-                            autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
-                    </form>
-                    <div id="keys">
-                        <p>:help for list off command</p>
-                        <button type="button" data-k="up">↑</button>
-                        <button type="button" data-k="down">↓</button>
-                        <button type="button" data-k="tab">TAB</button>
-                    </div>
+                    <div id="out" class="h-[200px] overflow-y-auto custom-scrollbar border border-green-400"></div>
                 </div>
             </div>
-
         </section>
     </main>
+
+    <!-- command bar (stays fixed at the bottom) -->
+    <div class="shrink-0 border-t border-green-400 bg-black px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <form id="form" autocomplete="off">
+            <input type="text" id="cmd" class="border bg-transparent border-green-400 outline-none
+                text-green-400 caret-green-400 w-full px-4 py-2 text-base" placeholder=">Input Some Command"
+                autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+        </form>
+        <div id="keys" class="flex items-center gap-2 mt-1">
+            <p class="flex-1 text-sm">:help for list of commands</p>
+            <button type="button" data-k="up" class="border border-green-400 px-3 py-1">↑</button>
+            <button type="button" data-k="down" class="border border-green-400 px-3 py-1">↓</button>
+            <button type="button" data-k="tab" class="border border-green-400 px-3 py-1">TAB</button>
+        </div>
+    </div>
 
     <!-- script -->
     <script src="/js/main.js"></script>

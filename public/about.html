@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Phan Pengmeng</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        lcd: ['"VT323"', "monospace"],
+                        pixel: ['"Pixelify Sans"', "monospace"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="w-screen h-screen overflow-hidden bg-black text-green-400 font-lcd">
+    <!-- header -->
+    <header>
+        <nav class="bg-transparent text-green-400 font-lcd text-lg p-4 flex justify-center items-center align-center">
+            <div class="flex items-center gap-32">
+                <a id="homeID" href="/" class="hover:text-green-600 transition-colors duration-300 homeHeader">Home</a>
+                <a id="aboutID" href="/about"
+                    class="hover:text-green-600 transition-colors duration-300 aboutHeader">About</a>
+                <a id="projectID" href="#"
+                    class="hover:text-green-600 transition-colors duration-300 projectsHeader">Projects</a>
+                <a id="contactID" href="/contact"
+                    class="hover:text-green-600 hover:cursor transition-colors duration-300 contactHeader">Contact</a>
+            </div>
+            <div id="clock" class="font-lcd text-lg"></div>
+        </nav>
+        <hr class="border-green-400">
+    </header>
+
+    <main>
+        <section>
+            <div id="" class=" h-screen w-auto my-4 lg:mx-[20%] sm:mx-[4%] border border-green-400">
+                <div class="flex flex-row">
+                    <img id="profilePic" class="m-4 h-[45%] w-[40%] border round" src="/public/img/greenpf.png" alt="">
+                    <div class="mt-4">
+                        <h3 class="underline">*IMPORTANT DOCUMENT*</h3>
+                        <p> >Name: <span id="docName" class="underline"></span></p>
+                        <p> >Status: <span id="docStatus" class="underline"></span></p>
+                        <p> >Project: <span id="docProject" class="underline"></span></p>
+                        <p> >Github: <a href="https://github.com/MengLemom" id="docGithub"
+                                class="border round-xl hover:bg-green-400 hover:text-black border-green-400 "></a></p>
+                        <p> >Career: <span id="docCareer" class="underline"></span></p>
+                    </div>
+                </div>
+                <div class="m-4">
+                    <h2 class="text-3xl">About Me:</h2>
+                    <h4 class="text-red-200">> [DREAM]</h4>
+                    <p>
+                        When I was a kid, my brother introduced me to a PC game called **"AK Online"** at an internet
+                        café. Ever since then, I've dreamed of creating a game of my own.
+
+                        One day, I stumbled upon a course called **"The Complete Full-Stack Web Development Bootcamp"**
+                        by Dr. Angela Yu. From that moment, I became fascinated by web development.
+
+                        I started learning HTML, CSS, and JavaScript, gradually exploring backend development and
+                        building projects along the way. Eventually, I decided to create this portfolio to showcase my
+                        skills, track my progress, and prove what I am capable of.
+
+                        I still have a passion for game development, and I haven't given up on that dream. I'll pursue
+                        it someday, but for now, my journey continues with web development!
+                    </p>
+                    <h4 class="text-red-200">> [SKILL]</h4>
+                    <p>Nothig much to say about this, what I can do is: <br>
+                        *HTML <br>
+                        *CSS & Tailwind css <br>
+                        *JAVASCRIP <br>
+                        *C# [as I just start C# course in univercity this semester I can't do about with it]<br>
+                    </p>
+                    <h4 class="text-red-200">> [CURRENT QUEST]</h4>
+                    <p>
+                        After finishing this portfolio (which I still plan to update and improve), I intend to build
+                        projects using EJS and Node.js, complete my backend studies, and work toward becoming a
+                        full-stack web developer. I also plan to build some C# projects.
+                    </p>
+                    <h4 class="text-red-200">> [WHAT NEXT]</h4>
+                    <p>
+                        My next project will be a web app that allows users to create their own flashcards and randomize
+                        them for mock exams or practice exercises. It will also be useful for language learners who want
+                        to reinforce and retain their knowledge.
+                    </p>
+
+
+
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- javascript link -->
+    <script src="/js/about.js"></script>
+</body>
+
+</html>

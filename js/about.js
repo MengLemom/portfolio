@@ -12,8 +12,21 @@ const docStatus = document.getElementById("docStatus");
 const docProject = document.getElementById("docProject");
 const docGithub = document.getElementById("docGithub");
 const docCareer = document.getElementById("docCareer");
+// clock
+const clock = document.getElementById("clock");
+//loading sElement
+const loading = document.getElementById("loading");
+const projectID = document.getElementById("projectID");
+const mainScreen = document.getElementById("mainScreen");
+const aboutID = document.getElementById("aboutID");
+const contactID = document.getElementById("contactID");
 
-
+//clock function
+function tick() {
+    clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
+}
+tick();
+setInterval(tick, 1000);
 //sleep function
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -85,3 +98,30 @@ contactHeader.addEventListener("mouseover", () => {
 });
 
 boot();
+//loading 
+  //home > project
+projectID.addEventListener("click", () => {
+  mainScreen.innerHTML = `<div id="loading">LOADING PROJECTS<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
+ // loadingAnimation(loading);
+  //clearInterval(timer);
+  setTimeout(()=>{
+    window.location.href = "/public/project.html"
+  },1200);
+  
+});
+  //home > about
+aboutID.addEventListener("click", () => {
+  mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
+  setTimeout(()=>{
+    window.location.href = "/public/about.html"
+  },1200);
+  
+});
+  //home > contact
+contactID.addEventListener("click", () => {
+  mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
+  setTimeout(()=>{
+    window.location.href = "/public/contact.html"
+  },1200);
+  
+});

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Phan Pengmeng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        lcd: ['"VT323"', "monospace"],
+                        pixel: ['"Pixelify Sans"', "monospace"],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="w-full min-h-dvh bg-black text-green-400 font-lcd">
+<header>
+    <nav class="bg-transparent text-green-400 font-lcd text-base sm:text-lg p-2 sm:p-4
+                flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-6">
+        <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1 sm:gap-x-12 md:gap-x-32">
+            <a id="homeID" href="/"
+                class="py-2 hover:text-green-600 transition-colors duration-300 homeHeader">Home</a>
+            <a id="aboutID" href="#"
+                class="py-2 hover:text-green-600 transition-colors duration-300 aboutHeader">About</a>
+            <a id="projectID" href="#"
+                class="py-2 hover:text-green-600 transition-colors duration-300 projectsHeader">Projects</a>
+            <a id="contactID" href="#"
+                class="py-2 hover:text-green-600 transition-colors duration-300 contactHeader">Contact</a>
+        </div>
+        <div id="clock" class="font-lcd text-base sm:text-lg"></div>
+    </nav>
+    <hr class="border-green-400">
+</header>
+
+    <main id="mainScreen" class="w-full max-w-xl mx-auto px-4 py-6 flex flex-col gap-6">
+        <h2 class="text-green-400 font-pixel text-xl text-center">Contact:</h2>
+        <div id="clock" class="font-lcd text-base sm:text-lg"></div>
+
+        <!-- contact info -->
+        <section class="border border-green-400 rounded-xl p-4">
+            <h3 class="font-pixel mb-3">&gt; CONTACT_INFO</h3>
+            <div class="grid grid-cols-[6.5rem_1fr] gap-y-2 text-lg">
+                <span class="text-green-400/80">GMAIL</span>
+                <a href="mailto:phanpengmeng@gmail.com" class="break-all hover:text-green-600 transition-colors duration-300">phanpengmeng@gmail.com</a>
+
+                <span class="text-green-400/80">GITHUB</span>
+                <a href="https://github.com/MengLemom" target="_blank" rel="noopener noreferrer"
+                    class="break-all hover:text-green-600 transition-colors duration-300">github.com/MengLemom</a>
+
+                <span class="text-green-400/80">TELEGRAM</span>
+                <a href="https://t.me/PhanPengmeng" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-green-600 transition-colors duration-300">@PhanPengmeng</a>
+
+                <span class="text-green-400/80">FACEBOOK</span>
+                <a href="https://www.facebook.com/share/1A5NHPRZUj/" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-green-600 transition-colors duration-300">Phan Pengmeng</a>
+
+                <span class="text-green-400/80">PHONE</span>
+                <a href="tel:+855888588864"
+                    class="hover:text-green-600 transition-colors duration-300">+855(0)888588864</a>
+            </div>
+        </section>
+
+        <!-- feedback / bug report form -->
+        <section class="border border-green-400 rounded-xl p-4">
+            <h3 class="font-pixel mb-3">&gt; FEEDBACK / BUG_REPORT</h3>
+
+            <form id="contactForm" action="https://formspree.io/f/xdezlqzd" method="POST"
+                class="flex flex-col gap-4 text-lg">
+                <input type="hidden" name="_subject" id="subject" value="[Portfolio] Feedback">
+                <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
+
+                <label class="flex flex-col gap-1">
+                    <span>&gt; TYPE:</span>
+                    <select name="category" id="category"
+                        class="bg-black border border-green-400 rounded-lg p-2 text-base outline-none focus:border-green-600">
+                        <option value="Feedback">Feedback</option>
+                        <option value="Bug report">Bug report</option>
+                    </select>
+                </label>
+
+                <label class="flex flex-col gap-1">
+                    <span>&gt; NAME (optional):</span>
+                    <input type="text" name="name" autocomplete="name"
+                        class="bg-transparent border border-green-400 rounded-lg p-2 text-base outline-none focus:border-green-600">
+                </label>
+
+                <label class="flex flex-col gap-1">
+                    <span>&gt; EMAIL (so I can reply):</span>
+                    <input type="email" name="email" autocomplete="email" required
+                        class="bg-transparent border border-green-400 rounded-lg p-2 text-base outline-none focus:border-green-600">
+                </label>
+
+                <label class="flex flex-col gap-1">
+                    <span>&gt; MESSAGE:</span>
+                    <textarea name="message" rows="5" required
+                        placeholder="For a bug: what page, what you did, what happened, and your device/browser."
+                        class="bg-transparent border border-green-400 rounded-lg p-2 text-base outline-none focus:border-green-600 placeholder:text-green-400/40"></textarea>
+                </label>
+
+                <button id="sendBtn" type="submit"
+                    class="border border-green-400 rounded-lg py-3 hover:bg-green-400 hover:text-black active:bg-green-400 active:text-black transition-colors duration-300 disabled:opacity-50">
+                    [ SEND ]
+                </button>
+
+                <p id="status" class="min-h-[1.5rem]" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="/js/contact.js"></script>
+</body>
+
+</html>

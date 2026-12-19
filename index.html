@@ -42,21 +42,23 @@
     </div>
 
     <!-- header -->
-    <header>
-        <nav class="bg-transparent text-green-400 font-lcd text-lg p-4 flex justify-center items-center align-center">
-            <div class="flex items-center gap-32">
-                <a id="homeID" href="/" class="hover:text-green-600 transition-colors duration-300 homeHeader">Home</a>
-                <a id="aboutID" href="/public/about.html"
-                    class="hover:text-green-600 transition-colors duration-300 aboutHeader">About</a>
-                <a id="projectID" href="#"
-                    class="hover:text-green-600 transition-colors duration-300 projectsHeader">Projects</a>
-                <a id="contactID" href="/contact"
-                    class="hover:text-green-600 hover:cursor transition-colors duration-300 contactHeader">Contact</a>
-            </div>
-            <div id="clock" class="font-lcd text-lg"></div>
-        </nav>
-        <hr class="border-green-400">
-    </header>
+<header>
+    <nav class="bg-transparent text-green-400 font-lcd text-base sm:text-lg p-2 sm:p-4
+                flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-6">
+        <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1 sm:gap-x-12 md:gap-x-32">
+            <a id="homeID" href="/"
+                class="py-2 hover:text-green-600 transition-colors duration-300 homeHeader">Home</a>
+            <a id="aboutID" href="#"
+                class="py-2 hover:text-green-600 transition-colors duration-300 aboutHeader">About</a>
+            <a id="projectID" href="#"
+                class="py-2 hover:text-green-600 transition-colors duration-300 projectsHeader">Projects</a>
+            <a id="contactID" href="#"
+                class="py-2 hover:text-green-600 transition-colors duration-300 contactHeader">Contact</a>
+        </div>
+        <div id="clock" class="font-lcd text-base sm:text-lg"></div>
+    </nav>
+    <hr class="border-green-400">
+</header>
 
 
     <main id="mainScreen">

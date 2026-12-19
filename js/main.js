@@ -21,10 +21,15 @@ const out = document.getElementById("out");
 const cmd = document.getElementById("cmd");
 const form = document.getElementById("form");
 
+// clock
+const clock = document.getElementById("clock");
+
 //loading sElement
 const loading = document.getElementById("loading");
 const projectID = document.getElementById("projectID");
 const mainScreen = document.getElementById("mainScreen");
+const aboutID = document.getElementById("aboutID");
+const contactID = document.getElementById("contactID");
 
 locking.addEventListener("click", () =>
   nameInput.focus()
@@ -34,6 +39,12 @@ nameInput.focus();
 //lock
 //blinkText(lockText,100)
 
+//clock function
+function tick() {
+    clock.textContent = new Date().toLocaleTimeString([], { hour12: false });
+}
+tick();
+setInterval(tick, 1000);
 //unlock by enter
 nameInput.addEventListener("keydown", async (e) => {
   if (e.key != "Enter")
@@ -201,6 +212,22 @@ projectID.addEventListener("click", () => {
   //clearInterval(timer);
   setTimeout(()=>{
     window.location.href = "/public/project.html"
+  },1200);
+  
+});
+  //home > about
+aboutID.addEventListener("click", () => {
+  mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
+  setTimeout(()=>{
+    window.location.href = "/public/about.html"
+  },1200);
+  
+});
+  //home > contact
+contactID.addEventListener("click", () => {
+  mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
+  setTimeout(()=>{
+    window.location.href = "/public/contact.html"
   },1200);
   
 });

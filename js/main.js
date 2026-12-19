@@ -225,7 +225,7 @@ function goTo(label, url) {
   const loader = document.createElement("div");
   loader.id = "pageLoader";
   loader.className = "fixed inset-0 z-40 bg-black text-green-400 font-lcd text-2xl flex items-center justify-center gap-3";
-  loader.innerHTML = `<span id="loadingText"></span><img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif" alt="">`;
+  loader.innerHTML = `<span id="loadingText"></span><img class="h-[35px] w-[35px]" src="./public/img/loadinggif.gif" alt="">`;
   document.body.appendChild(loader);
   stopLoading = loadingAnimation(document.getElementById("loadingText"), `LOADING ${label}`);
   setTimeout(() => {
@@ -243,17 +243,17 @@ window.addEventListener("pageshow", (e) => {
 //home > project
 projectID.addEventListener("click", (e) => {
   e.preventDefault();
-  goTo("PROJECTS", "/public/project.html");
+  goTo("PROJECTS", "./public/project.html");
 });
 //home > about
 aboutID.addEventListener("click", (e) => {
   e.preventDefault();
-  goTo("ABOUT", "/public/about.html");
+  goTo("ABOUT", "./public/about.html");
 });
 //home > contact
 contactID.addEventListener("click", (e) => {
   e.preventDefault();
-  goTo("CONTACT", "/public/contact.html");
+  goTo("CONTACT", "./public/contact.html");
 });
 
 //remember visitor
@@ -298,7 +298,7 @@ const commands = {
     arg = arg.toLowerCase();
     if (!showPage.includes(arg)) return `Error: '${arg}' not found`;
 
-    goTo(arg.toUpperCase(), `/public/${arg}.html`);
+    goTo(arg.toUpperCase(), `./public/${arg}.html`);
 
     return `Opening ${arg}...`;
   },

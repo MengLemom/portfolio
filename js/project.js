@@ -61,15 +61,15 @@ function addHtml(el, scr) {
 //return to static gif
 function returnStatic(el) {
   sleep(50);
-  el.addEventListener("mouseleave", () => { el.innerHTML = `<img class="w-full h-full object-cover block" src="/public/img/static.gif" alt="">` });
+  el.addEventListener("mouseleave", () => { el.innerHTML = `<img class="w-full h-full object-cover block" src="./img/static.gif" alt="">` });
 }
 [pic1, pic2, pic3].forEach(returnStatic);
 
 
 //scr
-staticpic1 = `<img class="w-full h-full object-cover block" src="/public/img/cambodia-culture-and-heritage-static.png" alt="">`;
-staticpic2 = `<img class="w-full h-full object-cover block" src="/public/img/rincoffee-static.png" alt="">`;
-staticpic3 = `<img class="w-full h-full object-cover block" src="/public/img/portfolio.png" alt="">`
+staticpic1 = `<img class="w-full h-full object-cover block" src="./img/cambodia-culture-and-heritage-static.png" alt="">`;
+staticpic2 = `<img class="w-full h-full object-cover block" src="./img/rincoffee-static.png" alt="">`;
+staticpic3 = `<img class="w-full h-full object-cover block" src="./img/portfolio.png" alt="">`
 //event listeners
 //hover
 homeHeader.addEventListener("mouseover", () => {
@@ -99,11 +99,11 @@ pic3.addEventListener("mousemove", () => {
 //loading 
 //home > project
 projectID.addEventListener("click", () => {
-  mainScreenPro.innerHTML = `<div id="loading">LOADING PROJECTS<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `;
+  mainScreenPro.innerHTML = `<div id="loading">LOADING PROJECTS<img class="h-[35px] w-[35px]" src="./img/loadinggif.gif"></div> `;
   // loadingAnimation(loading);
   //clearInterval(timer);
   setTimeout(() => {
-    window.location.href = "/public/project.html"
+    window.location.href = "./project.html"
   }, 1200);
 
 });
@@ -111,7 +111,7 @@ projectID.addEventListener("click", () => {
 aboutID.addEventListener("click", () => {
   mainScreenPro.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `;
   setTimeout(() => {
-    window.location.href = "/public/about.html"
+    window.location.href = "./about.html"
   }, 1200);
 
 });
@@ -119,7 +119,7 @@ aboutID.addEventListener("click", () => {
 contactID.addEventListener("click", () => {
   mainScreenPro.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `;
   setTimeout(() => {
-    window.location.href = "/public/contact.html"
+    window.location.href = "./contact.html"
   }, 1200);
 
 });

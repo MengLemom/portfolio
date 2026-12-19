@@ -105,7 +105,7 @@ projectID.addEventListener("click", () => {
  // loadingAnimation(loading);
   //clearInterval(timer);
   setTimeout(()=>{
-    window.location.href = "/public/project.html"
+    window.location.href = "./project.html"
   },1200);
   
 });
@@ -113,7 +113,7 @@ projectID.addEventListener("click", () => {
 aboutID.addEventListener("click", () => {
   mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
   setTimeout(()=>{
-    window.location.href = "/public/about.html"
+    window.location.href = "./about.html"
   },1200);
   
 });
@@ -121,7 +121,7 @@ aboutID.addEventListener("click", () => {
 contactID.addEventListener("click", () => {
   mainScreen.innerHTML = `<div id="loading">LOADING ABOUT<img class="h-[35px] w-[35px]" src="/public/img/loadinggif.gif"></div> `; 
   setTimeout(()=>{
-    window.location.href = "/public/contact.html"
+    window.location.href = "./contact.html"
   },1200);
   
 });
